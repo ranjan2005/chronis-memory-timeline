@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronis — Mini Privacy-Aware Memory Timeline</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Chronis Memory Timeline</h1>
+      <p class="subtitle">Mini Privacy-Aware Timeline (Demo User #1) &middot; Backend-enforced access controls</p>
+    </div>
+    <nav class="topbar-links">
+      <a href="/docs" target="_blank" rel="noopener noreferrer">OpenAPI / Swagger Docs</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="sidebar">
+      <div class="card">
+        <h2>Privacy Controls</h2>
+        <p class="hint">Turning a category OFF blocks it in the backend API (<code>GET /events</code> &amp; <code>GET /events/{id}</code>).</p>
+        <div id="permissions-list" class="permissions-list">
+          <p class="muted">Loading permissions...</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Add Memory Event</h2>
+        <form id="create-event-form" class="event-form">
+          <label>
+            Category
+            <select id="event-type" required>
+              <option value="conversation">conversation</option>
+              <option value="location">location</option>
+              <option value="physiological">physiological</option>
+              <option value="note" selected>note</option>
+            </select>
+          </label>
+          <label>
+            Title
+            <input id="event-title" type="text" maxlength="200" placeholder="e.g. Afternoon reflection" required />
+          </label>
+          <label>
+            Content
+            <textarea id="event-content" rows="3" maxlength="5000" placeholder="Event details..." required></textarea>
+          </label>
+          <label>
+            Timestamp (optional UTC)
+            <input id="event-timestamp" type="datetime-local" />
+          </label>
+          <button type="submit" class="btn-primary">Create Event</button>
+          <p id="create-status" class="status-msg" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="main-panel">
+      <div class="card">
+        <div class="panel-header">
+          <h2>Chronological Timeline</h2>
+          <div class="controls">
+            <label>
+              Type:
+              <select id="filter-type">
+                <option value="">All permitted</option>
+                <option value="conversation">conversation</option>
+                <option value="location">location</option>
+                <option value="physiological">physiological</option>
+                <option value="note">note</option>
+              </select>
+            </label>
+            <label>
+              Order:
+              <select id="sort-order">
+                <option value="asc" selected>Oldest first</option>
+                <option value="desc">Newest first</option>
+              </select>
+            </label>
+            <button id="refresh-timeline-btn" type="button" class="btn-secondary">Refresh</button>
+          </div>
+        </div>
+
+        <div id="timeline-banner" class="banner hidden" role="alert"></div>
+        <div id="timeline-list" class="timeline-list">
+          <p class="muted">Loading events...</p>
+        </div>
+
+        <div class="pagination">
+          <button id="prev-page-btn" type="button" class="btn-secondary">Previous</button>
+          <span id="page-info" class="muted">Page 1</span>
+          <button id="next-page-btn" type="button" class="btn-secondary">Next</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-header">
+          <h2>Read-Only Audit Log</h2>
+          <button id="refresh-audit-btn" type="button" class="btn-secondary">Refresh Log</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Timestamp (UTC)</th>
+                <th>User</th>
+                <th>Action</th>
+                <th>Event Type</th>
+                <th>Result</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="audit-log-body">
+              <tr><td colspan="6" class="muted">Loading audit logs...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
